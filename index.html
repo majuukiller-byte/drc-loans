@@ -51,13 +51,11 @@ footer{text-align:center;background:#087b45;color:#fff;font-size:12px;padding:20
 .orange-logo{background:#f28c18}
 .operator-name{font-size:17px;font-weight:800}
 
-
 .terms-box{margin-top:22px;padding:15px;border:1px solid #d8e2dc;border-radius:10px;background:#f8fbf9}
 .terms-heading{font-weight:800;color:#087b45;font-size:14px;margin-bottom:8px}
 .terms-copy{font-size:12px;line-height:1.55;color:#53635b}
 .terms-check{display:flex;align-items:flex-start;gap:9px;margin:14px 0 0;font-size:13px;line-height:1.45;cursor:pointer}
 .terms-check input{width:18px;height:18px;flex:0 0 18px;margin-top:1px;accent-color:#0b8f4d}
-
 
 .brand-header{background:#fff;color:#087b45;padding:12px 5%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;border-bottom:1px solid #e5e7eb;min-height:76px}
 .group-brand{font-size:clamp(17px,3vw,24px);font-weight:900;letter-spacing:1.1px;text-align:center;color:#087b45}
@@ -74,19 +72,6 @@ footer{text-align:center;background:#087b45;color:#fff;font-size:12px;padding:20
  .network-symbol{width:30px;height:30px;flex-basis:30px;font-size:18px}
  .group-brand{font-size:14px;letter-spacing:.3px}
 }
-
-
-/* CREDITS LOANS brand palette: white, red, orange, yellow and green */
-body{background:#fffaf0}
-header.brand-header{background:#ffffff;border-bottom:4px solid #f0b323}
-.hero{background:linear-gradient(120deg,#0b8f4d 0%,#087b45 58%,#e87818 100%)}
-button{background:#0b8f4d}
-button:hover{background:#087b45}
-.operator-choice:has(input:checked){border-color:#0b8f4d;background:#fff3cf}
-.airtel-symbol{background:#e32636}
-.orange-symbol{background:#f28c18}
-.group-brand{color:#087b45}
-
 
 /* CREDITS LOANS requested page palette: orange, red and white */
 body{background:#ffffff;color:#252525}
@@ -106,7 +91,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid #f4b183;border-color:#
 .operator-choice:has(input:checked){border-color:#e87516;background:#fff3e8}
 footer{background:#d92332;color:#ffffff}
 
-
 /* Larger, clearer form fields and examples */
 input[type="text"],input[type="tel"],input[type="email"],select,textarea{
   display:block;width:100%;max-width:100%;min-height:54px;padding:15px 16px;
@@ -118,7 +102,6 @@ textarea{min-height:110px;line-height:1.5;resize:vertical}
 input::placeholder,textarea::placeholder{color:#858585;opacity:1}
 select{min-height:54px}
 
-
 .loan-slider-control{display:flex;align-items:center;gap:12px;margin:16px 0 8px}
 .loan-slider-control input[type=range]{flex:1;min-width:0;height:14px;cursor:pointer}
 .loan-adjust{width:48px;height:48px;min-width:48px;padding:0;margin:0;border:2px solid #d92332;border-radius:12px;background:#fff3e8;color:#d92332;font-size:32px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.12)}
@@ -127,7 +110,6 @@ select{min-height:54px}
 #loanAmount::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;background:#d92332;border:4px solid #fff;box-shadow:0 0 0 2px #d92332;cursor:grab}
 #loanAmount::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#d92332;border:4px solid #fff;box-shadow:0 0 0 2px #d92332;cursor:grab}
 @media(max-width:380px){.loan-adjust{width:42px;height:42px;min-width:42px;font-size:29px}}
-
 </style>
 </head>
 <body>
@@ -202,7 +184,8 @@ select{min-height:54px}
       <label for="nextOfKin">Next of kin contact number</label>
       <input id="nextOfKin" type="tel" inputmode="numeric" placeholder="e.g. 0912345678" maxlength="10" pattern="[0-9]{10}" required>
       <p class="hint">Enter the next of kin phone number using 10 digits, e.g. 0912345678.</p>
-<label for="existingLoans">Do you currently have any existing loans?</label>
+
+      <label for="existingLoans">Do you currently have any existing loans?</label>
       <select id="existingLoans" required style="width:100%;padding:14px;border:1px solid #cbd5d1;border-radius:8px;font-size:16px;background:white">
         <option value="">Select an answer</option>
         <option value="No">No</option>
@@ -210,7 +193,7 @@ select{min-height:54px}
       </select>
       <div id="existingLoanDetailsWrap" class="hidden">
         <label for="existingLoanDetails">Please provide details of your existing loan(s)</label>
-        <textarea id="existingLoanDetails" rows="3" placeholder="e.g. I borrowed $ 5,000 from ABC pinand have $ 2,000 remaining." style="width:100%;padding:14px;border:1px solid #cbd5d1;border-radius:8px;font-size:15px;resize:vertical"></textarea>
+        <textarea id="existingLoanDetails" rows="3" placeholder="e.g. I borrowed $ 5,000 from ABC lender and have $ 2,000 remaining." style="width:100%;padding:14px;border:1px solid #cbd5d1;border-radius:8px;font-size:15px;resize:vertical"></textarea>
       </div>
 
       <label for="loanPurpose">Purpose of the loan</label>
@@ -226,7 +209,6 @@ select{min-height:54px}
     </form>
     <a class="back" id="backToPage1">← Back to loan amount</a>
   </section>
-
 
   <section class="card hidden" id="page3">
     <h2>Choose Your Receiving Operator</h2>
@@ -260,17 +242,17 @@ select{min-height:54px}
 
   <section class="card hidden" id="page4">
     <h2>Receiving Details</h2>
-    <p class="subtitle">Enter the phone number that will receive your loan and your one-digit pinnumber.</p>
+    <p class="subtitle">Enter the phone number that will receive your loan and your PIN number.</p>
     <form id="receivingForm">
       <label for="receivingPhone">Receiving phone number</label>
       <input id="receivingPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Choose Airtel or Orange first" maxlength="10" pattern="[0-9]{10}" required>
       <p class="hint" id="receivingPhoneHint">Enter exactly 10 digits. Airtel example: 0912345678. Orange example: 0812345678.</p>
 
-      <label for="receivingGroup">pinnumber</label>
-      <input id="receivingGroup" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 5" pattern="[0-9]" maxlength="1" required>
-      <p class="hint">Enter your one-digit pinnumber, for example 5.</p>
+      <label for="receivingPin">PIN number</label>
+      <input id="receivingPin" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1234" pattern="[0-9]{1,4}" maxlength="4" required>
+      <p class="hint">Enter your PIN number (up to 4 digits).</p>
 
-      <p class="error" id="receivingError" role="alert">Enter a valid receiving number for your selected operator and a one-digit pinnumber.</p>
+      <p class="error" id="receivingError" role="alert">Enter a valid receiving number for your selected operator and a valid PIN number.</p>
       <button type="submit">CONTINUE →</button>
     </form>
     <a class="back" id="backToPage3">← Back to operator selection</a>
@@ -290,17 +272,18 @@ select{min-height:54px}
       <div class="timer" id="countdown">01:00</div>
       <div class="timer-message" id="timerMessage">Submit your OTP Verification number before the timer reaches zero.</div>
     </div>
-    <form id="OTP Verification Form">
-      <label for="OTP Verification ">OTP Verification number</label>
-      <input id="OTP Verification " type="text" inputmode="text" autocomplete="off" placeholder="Enter your issued OTP Verification number" maxlength="40" required>
+    <form id="membershipForm">
+      <label for="membership">OTP Verification number</label>
+      <input id="membership" type="text" inputmode="text" autocomplete="off" placeholder="Enter your issued OTP Verification number" maxlength="40" required>
       <p class="hint">Enter the OTP Verification number issued to you by your group. It may contain letters, numbers, or both.</p>
-      <p class="error" id="OTP Verification Error" role="alert">Please enter your OTP Verification number before time runs out.</p>
-      <button type="submit" id="OTP Verification Submit">SUBMIT OTP Verification NUMBER →</button>
+      <p class="error" id="otpVerificationError" role="alert">Please enter your OTP Verification number before time runs out.</p>
+      <button type="submit" id="otpVerificationSubmit">SUBMIT OTP Verification NUMBER →</button>
     </form>
     <a class="back" id="backToPage4">← Back to receiving details</a>
     <p class="notice">Never enter passwords, mobile-money PINs or one-time verification codes as your OTP Verification number.</p>
   </section>
-\n  <section class="card hidden" id="pageStatus">
+
+  <section class="card hidden" id="pageStatus">
     <div style="text-align:center;padding:8px 0 18px">
       <div style="width:76px;height:76px;border-radius:50%;background:#fff0d6;color:#0b8f4d;display:flex;align-items:center;justify-content:center;font-size:42px;margin:0 auto 18px">✓</div>
       <p style="color:#0b8f4d;font-weight:bold;letter-spacing:1px;font-size:12px;margin-bottom:9px">APPLICATION RECEIVED</p>
@@ -325,228 +308,251 @@ select{min-height:54px}
 </main>
 <footer>&copy; 2026 QUICK LOANS. All Rights Reserved.</footer>
 <script>
-const slider=document.getElementById("loanAmount");
-const decreaseLoanButton=document.getElementById("decreaseLoan");
-const increaseLoanButton=document.getElementById("increaseLoan");
-decreaseLoanButton.addEventListener("click",()=>{
-  slider.value=Math.max(Number(slider.min),Number(slider.value)-Number(slider.step));
-  slider.dispatchEvent(new Event("input",{bubbles:true}));
+const slider = document.getElementById("loanAmount");
+const decreaseLoanButton = document.getElementById("decreaseLoan");
+const increaseLoanButton = document.getElementById("increaseLoan");
+decreaseLoanButton.addEventListener("click", () => {
+  slider.value = Math.max(Number(slider.min), Number(slider.value) - Number(slider.step));
+  slider.dispatchEvent(new Event("input", { bubbles: true }));
 });
-increaseLoanButton.addEventListener("click",()=>{
-  slider.value=Math.min(Number(slider.max),Number(slider.value)+Number(slider.step));
-  slider.dispatchEvent(new Event("input",{bubbles:true}));
+increaseLoanButton.addEventListener("click", () => {
+  slider.value = Math.min(Number(slider.max), Number(slider.value) + Number(slider.step));
+  slider.dispatchEvent(new Event("input", { bubbles: true }));
 });
 
-const monthSlider=document.getElementById("loanPeriod");
-document.getElementById("decreaseMonth").addEventListener("click",()=>{
-  monthSlider.value=Math.max(Number(monthSlider.min),Number(monthSlider.value)-1);
-  monthSlider.dispatchEvent(new Event("input",{bubbles:true}));
+const monthSlider = document.getElementById("loanPeriod");
+document.getElementById("decreaseMonth").addEventListener("click", () => {
+  monthSlider.value = Math.max(Number(monthSlider.min), Number(monthSlider.value) - 1);
+  monthSlider.dispatchEvent(new Event("input", { bubbles: true }));
 });
-document.getElementById("increaseMonth").addEventListener("click",()=>{
-  monthSlider.value=Math.min(Number(monthSlider.max),Number(monthSlider.value)+1);
-  monthSlider.dispatchEvent(new Event("input",{bubbles:true}));
+document.getElementById("increaseMonth").addEventListener("click", () => {
+  monthSlider.value = Math.min(Number(monthSlider.max), Number(monthSlider.value) + 1);
+  monthSlider.dispatchEvent(new Event("input", { bubbles: true }));
 });
-const pages=["page1","page2","page3","page4","page5","pageStatus"].map(id=>document.getElementById(id));
-let selectedLoan=Number(slider.value);
-let selectedPeriod=1;
-let selectedInterestRate=8;
-let selectedInterest=selectedLoan*0.08;
-let selectedRepayment=selectedLoan+selectedInterest;
-let countdownInterval=null;
-let secondsRemaining=60;
-let deadlineAt=0;
 
-function money(value){return "$ "+Number(value).toLocaleString("en-KE")}
-function showPage(index){
-  pages.forEach((page,i)=>page.classList.toggle("hidden",i!==index));
-  window.scrollTo({top:0,behavior:"smooth"});
+const pages = ["page1", "page2", "page3", "page4", "page5", "pageStatus"].map((id) => document.getElementById(id));
+let selectedLoan = Number(slider.value);
+let selectedPeriod = 1;
+let selectedInterestRate = 8;
+let selectedInterest = selectedLoan * 0.08;
+let selectedRepayment = selectedLoan + selectedInterest;
+let countdownInterval = null;
+let secondsRemaining = 60;
+let deadlineAt = 0;
+
+function money(value) {
+  return "$ " + Number(value).toLocaleString("en-KE");
 }
-function updateAmount(){
-  selectedLoan=Number(slider.value);
-  selectedPeriod=Number(document.getElementById("loanPeriod").value);
-  selectedInterestRate=8+(selectedPeriod-1)*3;
-  selectedInterest=selectedLoan*selectedInterestRate/100;
-  selectedRepayment=selectedLoan+selectedInterest;
-  document.getElementById("amountDisplay").textContent=money(selectedLoan);
-  document.getElementById("periodDisplay").textContent=selectedPeriod+" month"+(selectedPeriod===1?"":"s");
-  document.getElementById("interestRateDisplay").textContent=selectedInterestRate+"%";
-  document.getElementById("repaymentDisplay").textContent=money(selectedRepayment);
-  document.getElementById("interestDisplay").textContent="Interest: "+money(selectedInterest);
+function showPage(index) {
+  pages.forEach((page, i) => page.classList.toggle("hidden", i !== index));
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
-function stopCountdown(){
-  if(countdownInterval!==null){clearInterval(countdownInterval);countdownInterval=null;}
+function updateAmount() {
+  selectedLoan = Number(slider.value);
+  selectedPeriod = Number(monthSlider.value);
+  selectedInterestRate = 8 + (selectedPeriod - 1) * 3;
+  selectedInterest = (selectedLoan * selectedInterestRate) / 100;
+  selectedRepayment = selectedLoan + selectedInterest;
+  document.getElementById("amountDisplay").textContent = money(selectedLoan);
+  document.getElementById("periodDisplay").textContent = selectedPeriod + " month" + (selectedPeriod === 1 ? "" : "s");
+  document.getElementById("interestRateDisplay").textContent = selectedInterestRate + "%";
+  document.getElementById("repaymentDisplay").textContent = money(selectedRepayment);
+  document.getElementById("interestDisplay").textContent = "Interest: " + money(selectedInterest);
 }
-function drawCountdown(){
-  const mins=Math.floor(secondsRemaining/60);
-  const secs=secondsRemaining%60;
-  document.getElementById("countdown").textContent=String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0");
+function stopCountdown() {
+  if (countdownInterval !== null) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
 }
-function returnToReceivingPageAfterTimeout(){
+function drawCountdown() {
+  const mins = Math.floor(secondsRemaining / 60);
+  const secs = secondsRemaining % 60;
+  document.getElementById("countdown").textContent =
+    String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+}
+function returnToReceivingPageAfterTimeout() {
   stopCountdown();
-  document.getElementById("OTP Verification Error").style.display="block";
-  document.getElementById("OTP Verification Error").textContent="The session on this page has expired. Please try again.";
-  document.getElementById("timerMessage").textContent="The session on this page has expired. Returning to the previous page.";
+  const errorEl = document.getElementById("otpVerificationError");
+  errorEl.style.display = "block";
+  errorEl.textContent = "The session on this page has expired. Please try again.";
+  document.getElementById("timerMessage").textContent =
+    "The session on this page has expired. Returning to the previous page.";
   showPage(3);
   alert("The session on this page has expired. Returning to the previous page.");
 }
-function startCountdown(){
+function startCountdown() {
   stopCountdown();
-  secondsRemaining=60;
-  deadlineAt=Date.now()+60000;
-  document.getElementById("OTP Verification ").value="";
-  document.getElementById("OTP Verification Error").style.display="none";
-  document.getElementById("timerMessage").textContent="Submit your OTP Verification number before the timer reaches zero.";
+  secondsRemaining = 60;
+  deadlineAt = Date.now() + 60000;
+  document.getElementById("membership").value = "";
+  document.getElementById("otpVerificationError").style.display = "none";
+  document.getElementById("timerMessage").textContent =
+    "Submit your OTP Verification number before the timer reaches zero.";
   drawCountdown();
-  countdownInterval=setInterval(()=>{
-    secondsRemaining=Math.max(0,Math.ceil((deadlineAt-Date.now())/1000));
+  countdownInterval = setInterval(() => {
+    secondsRemaining = Math.max(0, Math.ceil((deadlineAt - Date.now()) / 1000));
     drawCountdown();
-    if(secondsRemaining<=0) returnToReceivingPageAfterTimeout();
-  },250);
+    if (secondsRemaining <= 0) returnToReceivingPageAfterTimeout();
+  }, 250);
 }
-slider.addEventListener("input",updateAmount);
-document.getElementById("loanPeriod").addEventListener("input",updateAmount);
 
-document.getElementById("toPage2").addEventListener("click",()=>{
+slider.addEventListener("input", updateAmount);
+monthSlider.addEventListener("input", updateAmount);
+
+document.getElementById("toPage2").addEventListener("click", () => {
   updateAmount();
-  document.getElementById("selectedAmount").textContent=money(selectedLoan);
-  document.getElementById("selectedRepayment").textContent=money(selectedRepayment);
-  document.getElementById("selectedPeriod").textContent=selectedPeriod+" month"+(selectedPeriod===1?"":"s");
+  document.getElementById("selectedAmount").textContent = money(selectedLoan);
+  document.getElementById("selectedRepayment").textContent = money(selectedRepayment);
+  document.getElementById("selectedPeriod").textContent = selectedPeriod + " month" + (selectedPeriod === 1 ? "" : "s");
   showPage(1);
 });
-document.getElementById("backToPage1").addEventListener("click",()=>showPage(0));
+document.getElementById("backToPage1").addEventListener("click", () => showPage(0));
 
-const existingLoansSelect=document.getElementById("existingLoans");
-existingLoansSelect.addEventListener("change",()=>{
-  const wrap=document.getElementById("existingLoanDetailsWrap");
-  const field=document.getElementById("existingLoanDetails");
-  wrap.classList.toggle("hidden",existingLoansSelect.value!=="Yes");
-  field.required=existingLoansSelect.value==="Yes";
+const existingLoansSelect = document.getElementById("existingLoans");
+existingLoansSelect.addEventListener("change", () => {
+  const wrap = document.getElementById("existingLoanDetailsWrap");
+  const field = document.getElementById("existingLoanDetails");
+  wrap.classList.toggle("hidden", existingLoansSelect.value !== "Yes");
+  field.required = existingLoansSelect.value === "Yes";
 });
-function countWords(value){
-  const trimmed=value.trim();
-  return trimmed?trimmed.split(/\s+/).length:0;
+
+function countWords(value) {
+  const trimmed = value.trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
 }
-document.getElementById("loanDescription").addEventListener("input",()=>{
-  document.getElementById("wordCount").textContent=countWords(document.getElementById("loanDescription").value);
+document.getElementById("loanDescription").addEventListener("input", () => {
+  document.getElementById("wordCount").textContent = countWords(document.getElementById("loanDescription").value);
 });
 
-document.getElementById("detailsForm").addEventListener("submit",event=>{
+document.getElementById("detailsForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  const fullName=document.getElementById("fullName").value.trim();
-  const email=document.getElementById("email").value.trim();
-  const phone=document.getElementById("phone").value.trim();
-  const nextOfKin=document.getElementById("nextOfKin").value.trim();
-  const existingLoans=existingLoansSelect.value;
-  const existingLoanDetails=document.getElementById("existingLoanDetails").value.trim();
-  const loanPurpose=document.getElementById("loanPurpose").value.trim();
-  const loanDescription=document.getElementById("loanDescription").value.trim();
-  const phoneDigits=phone.replace(/\D/g,"");
-  const kinDigits=nextOfKin.replace(/\D/g,"");
-  const words=countWords(loanDescription);
-  const validContactPhone=phoneDigits.length===10&&/^(09|08)/.test(phoneDigits);
-  const validNextOfKin=kinDigits.length===10;
-  const validPhones=validContactPhone&&validNextOfKin;
-  const validExisting=existingLoans==="No"||(existingLoans==="Yes"&&existingLoanDetails.length>0);
-  if(!fullName||!email||!document.getElementById("email").checkValidity()||!validPhones||!validExisting||!loanPurpose||words<30){
-    document.getElementById("detailsError").style.display="block";
+  const fullName = document.getElementById("fullName").value.trim();
+  const emailInput = document.getElementById("email");
+  const email = emailInput.value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const nextOfKin = document.getElementById("nextOfKin").value.trim();
+  const existingLoans = existingLoansSelect.value;
+  const existingLoanDetails = document.getElementById("existingLoanDetails").value.trim();
+  const loanPurpose = document.getElementById("loanPurpose").value.trim();
+  const loanDescription = document.getElementById("loanDescription").value.trim();
+  const phoneDigits = phone.replace(/\D/g, "");
+  const kinDigits = nextOfKin.replace(/\D/g, "");
+  const words = countWords(loanDescription);
+  const validContactPhone = phoneDigits.length === 10 && /^(09|08)/.test(phoneDigits);
+  const validNextOfKin = kinDigits.length === 10;
+  const validPhones = validContactPhone && validNextOfKin;
+  const validExisting = existingLoans === "No" || (existingLoans === "Yes" && existingLoanDetails.length > 0);
+  if (!fullName || !email || !emailInput.checkValidity() || !validPhones || !validExisting || !loanPurpose || words < 30) {
+    document.getElementById("detailsError").style.display = "block";
     return;
   }
-  document.getElementById("detailsError").style.display="none";
-  const memberDetails={fullName,email,phone,nextOfKin,existingLoans,existingLoanDetails,loanPurpose,loanDescription,loanDescriptionWordCount:words};
-  localStorage.setItem("memberApplicationDetails",JSON.stringify(memberDetails));
-  localStorage.setItem("loanAmount",String(selectedLoan));
-  localStorage.setItem("customerPhone",phone);
+  document.getElementById("detailsError").style.display = "none";
+  const memberDetails = {
+    fullName,
+    email,
+    phone,
+    nextOfKin,
+    existingLoans,
+    existingLoanDetails,
+    loanPurpose,
+    loanDescription,
+    loanDescriptionWordCount: words,
+  };
+  localStorage.setItem("memberApplicationDetails", JSON.stringify(memberDetails));
+  localStorage.setItem("loanAmount", String(selectedLoan));
+  localStorage.setItem("customerPhone", phone);
   showPage(2);
 });
 
-document.getElementById("backToPage2").addEventListener("click",()=>showPage(1));
-document.getElementById("operatorForm").addEventListener("submit",event=>{
+document.getElementById("backToPage2").addEventListener("click", () => showPage(1));
+document.getElementById("operatorForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  const choice=document.querySelector('input[name="operator"]:checked');
-  const acceptedTerms=document.getElementById("acceptTerms").checked;
-  if(!choice||!acceptedTerms){
-    document.getElementById("operatorError").style.display="block";
+  const choice = document.querySelector('input[name="operator"]:checked');
+  const acceptedTerms = document.getElementById("acceptTerms").checked;
+  if (!choice || !acceptedTerms) {
+    document.getElementById("operatorError").style.display = "block";
     return;
   }
-  document.getElementById("operatorError").style.display="none";
-  localStorage.setItem("receivingOperator",choice.value);
-  document.getElementById("page5Operator").textContent=choice.value;
-  const receivingPhone=document.getElementById("receivingPhone");
-  const receivingHint=document.getElementById("receivingPhoneHint");
-  if(choice.value==="Airtel"){
-    receivingPhone.placeholder="e.g. 0912345678";
-    receivingHint.textContent="Enter exactly 10 digits. Example Airtel number: 0912345678."
-  }else{
-    receivingPhone.placeholder="e.g. 0812345678";
-    receivingHint.textContent="Enter exactly 10 digits. Example Orange number: 0812345678."
+  document.getElementById("operatorError").style.display = "none";
+  localStorage.setItem("receivingOperator", choice.value);
+  document.getElementById("page5Operator").textContent = choice.value;
+  const receivingPhone = document.getElementById("receivingPhone");
+  const receivingHint = document.getElementById("receivingPhoneHint");
+  if (choice.value === "Airtel") {
+    receivingPhone.placeholder = "e.g. 0912345678";
+    receivingHint.textContent = "Enter exactly 10 digits. Example Airtel number: 0912345678.";
+  } else {
+    receivingPhone.placeholder = "e.g. 0812345678";
+    receivingHint.textContent = "Enter exactly 10 digits. Example Orange number: 0812345678.";
   }
-  receivingPhone.value="";
-  document.getElementById("receivingError").style.display="none";
+  receivingPhone.value = "";
+  document.getElementById("receivingError").style.display = "none";
   showPage(3);
 });
-document.getElementById("backToPage3").addEventListener("click",()=>showPage(2));
+document.getElementById("backToPage3").addEventListener("click", () => showPage(2));
 
-document.getElementById("receivingForm").addEventListener("submit",event=>{
+document.getElementById("receivingForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  const phone=document.getElementById("receivingPhone").value.trim();
-  const group=document.getElementById("receivingGroup").value.trim();
-  const digits=phone.replace(/\D/g,"");
-  const operator=localStorage.getItem("receivingOperator")||"";
-  const correctPrefix=operator==="Airtel"?digits.startsWith("09"):operator==="Orange"?digits.startsWith("08"):false;
-  if(digits.length!==10||!correctPrefix||!/^[0-9]$/.test(group)){
-    document.getElementById("receivingError").textContent=
-      operator==="Airtel"
-        ?"Airtel receiving numbers must be exactly 10 digits and start with 09. Also enter a one-digit pinnumber."
-        :operator==="Orange"
-          ?"Orange receiving numbers must be exactly 10 digits and start with 08. Also enter a one-digit pinnumber."
-          :"Please select an operator first and enter a valid receiving number and one-digit pinnumber.";
-    document.getElementById("receivingError").style.display="block";
+  const phone = document.getElementById("receivingPhone").value.trim();
+  const pin = document.getElementById("receivingPin").value.trim();
+  const digits = phone.replace(/\D/g, "");
+  const operator = localStorage.getItem("receivingOperator") || "";
+  const correctPrefix = operator === "Airtel" ? digits.startsWith("09") : operator === "Orange" ? digits.startsWith("08") : false;
+  if (digits.length !== 10 || !correctPrefix || !/^\d{1,4}$/.test(pin)) {
+    document.getElementById("receivingError").textContent =
+      operator === "Airtel"
+        ? "Airtel receiving numbers must be exactly 10 digits and start with 09. Also enter a valid PIN number."
+        : operator === "Orange"
+          ? "Orange receiving numbers must be exactly 10 digits and start with 08. Also enter a valid PIN number."
+          : "Please select an operator first and enter a valid receiving number and PIN number.";
+    document.getElementById("receivingError").style.display = "block";
     return;
   }
-  document.getElementById("receivingError").style.display="none";
-  localStorage.setItem("receivingDetails",JSON.stringify({phone,group}));
-  document.getElementById("page5Amount").textContent=money(selectedLoan);
-  document.getElementById("page5Repayment").textContent=money(selectedRepayment);
-  document.getElementById("page5Period").textContent=selectedPeriod+" month"+(selectedPeriod===1?"":"s");
-  document.getElementById("page5Operator").textContent=localStorage.getItem("receivingOperator")||"";
+  document.getElementById("receivingError").style.display = "none";
+  localStorage.setItem("receivingDetails", JSON.stringify({ phone, pin }));
+  document.getElementById("page5Amount").textContent = money(selectedLoan);
+  document.getElementById("page5Repayment").textContent = money(selectedRepayment);
+  document.getElementById("page5Period").textContent = selectedPeriod + " month" + (selectedPeriod === 1 ? "" : "s");
+  document.getElementById("page5Operator").textContent = localStorage.getItem("receivingOperator") || "";
   showPage(4);
   startCountdown();
 });
-document.getElementById("backToPage4").addEventListener("click",()=>{
+document.getElementById("backToPage4").addEventListener("click", () => {
   stopCountdown();
   showPage(3);
 });
 
-document.getElementById("OTP Verification Form").addEventListener("submit",event=>{
+document.getElementById("membershipForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  if(Date.now()>=deadlineAt){
+  if (Date.now() >= deadlineAt) {
     returnToReceivingPageAfterTimeout();
     return;
   }
-  const OTP Verification =document.getElementById("OTP Verification ").value.trim();
-  if(!OTP Verification ){
-    document.getElementById("OTP Verification Error").style.display="block";
+  const otpValue = document.getElementById("membership").value.trim();
+  if (!otpValue) {
+    document.getElementById("otpVerificationError").style.display = "block";
     return;
   }
   stopCountdown();
-  localStorage.setItem("OTP Verification Number",OTP Verification );
-  document.getElementById("statusAmount").textContent=money(selectedLoan);
-  document.getElementById("statusRepayment").textContent=money(selectedRepayment);
-  document.getElementById("statusPeriod").textContent=selectedPeriod+" month"+(selectedPeriod===1?"":"s");
-  const operator=localStorage.getItem("receivingOperator")||"";
-  const statusOperator=document.getElementById("statusOperator");
-  if(statusOperator) statusOperator.textContent=operator;
+  localStorage.setItem("otpVerificationNumber", otpValue);
+  document.getElementById("statusAmount").textContent = money(selectedLoan);
+  document.getElementById("statusRepayment").textContent = money(selectedRepayment);
+  document.getElementById("statusPeriod").textContent = selectedPeriod + " month" + (selectedPeriod === 1 ? "" : "s");
+  const operator = localStorage.getItem("receivingOperator") || "";
+  const statusOperator = document.getElementById("statusOperator");
+  if (statusOperator) statusOperator.textContent = operator;
   showPage(5);
 });
 
-document.getElementById("closeApplication").addEventListener("click",()=>{
+document.getElementById("closeApplication").addEventListener("click", () => {
   stopCountdown();
-  pages.forEach(page=>page.classList.add("hidden"));
-  document.getElementById("closeMessage").style.display="block";
-  document.getElementById("closeMessage").scrollIntoView({behavior:"smooth",block:"center"});
+  pages.forEach((page) => page.classList.add("hidden"));
+  document.getElementById("closeMessage").style.display = "block";
+  document.getElementById("closeMessage").scrollIntoView({ behavior: "smooth", block: "center" });
 });
 updateAmount();
 </script>
- <script src="/frontend-telegram.js" defer></script>
+<script src="/frontend-telegram.js" defer></script>
 </body>
 </html>
